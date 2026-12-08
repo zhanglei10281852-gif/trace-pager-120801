@@ -1,0 +1,19 @@
+program evening
+# 开场流程供东西两馆使用
+function panel(n: integer): integer
+  let attempt = n + 1
+  if attempt < 3
+    wait visitor
+    light(attempt)
+  else
+    speak("窗口")
+  end
+  return attempt
+end
+function route(): integer
+  let count = 0
+  while count < 4
+    set count = panel(count)
+  end
+  return count
+end
