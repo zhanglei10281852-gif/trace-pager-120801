@@ -1,0 +1,18 @@
+program evening
+function panel(n: integer): integer
+  let attempt = "现场提示"
+  if n < 3
+    wait visitor
+    speak(attempt)
+  else
+    speak("窗口")
+  end
+  return n
+end
+function route(): integer
+  let count = 0
+  while count < 4
+    set count = panel(count + 1)
+  end
+  return count
+end
