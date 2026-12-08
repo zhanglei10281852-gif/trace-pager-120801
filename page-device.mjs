@@ -3,6 +3,7 @@ export function createDevice(pages, profile) {
   const events = [];
   let step = -1;
   let reads = 0;
+  let remainingReportBytes = profile.traceBytes;
 
   function tick(next) {
     if (!Number.isInteger(next) || next < step) throw new Error('窗口不能倒退');
@@ -30,7 +31,8 @@ export function createDevice(pages, profile) {
   }
 
   function note(bytes) {
-    if (bytes.byteLength > profile.traceBytes) throw new Error('回传预算不足');
+    if (bytes.byteLength > remainingReportBytes) throw new Error('回传预算不足');
+    remainingReportBytes -= bytes.byteLength;
     events.push({ step, report: Buffer.from(bytes).toString('hex') });
   }
 
